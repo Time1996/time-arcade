@@ -1,84 +1,115 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Time Arcade ｜ 游戏与 AI 交互作品集</title>
-  <meta name="description" content="Time1996 的独立游戏与 AI 交互作品集。试玩花火夜班、时光湾与莓雪小屋，探索 3D 角色、多模态制作和 Steam 游戏开发。">
-  <meta name="theme-color" content="#100e25">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="zh_CN">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:title" content="Time Arcade ｜ 把游戏装进一台掌机">
-  <meta property="og:description" content="直接体验游戏原型、3D 样片和交互设计。">
-  <meta property="og:image" content="https://time1996.github.io/time-arcade/share.jpg">
-  <meta property="og:url" content="https://time1996.github.io/time-arcade/">
-  <link rel="icon" href="./mark.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="./art/sky.webp">
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="./fonts/console.woff2">
-  <script type="module" crossorigin src="./assets/index-Bph3vy9Y.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-O8hViqzH.css">
-</head>
-<body>
-  <div id="sky" aria-hidden="true"><div class="vapor"></div><div id="lights"></div></div>
-  <div class="page">
-    <header class="nav">
-      <a href="#home" data-act="home" class="wordmark" aria-label="Time Arcade 首页">
-        <img src="./mark.svg" alt="" width="49" height="41"><span>TIME <b>ARCADE</b></span>
-      </a>
-      <nav aria-label="主导航">
-        <button data-act="home" class="selected">精选作品</button>
-        <button data-act="library">作品库<span class="count"></span></button>
-        <button data-act="about">关于我</button>
-      </nav>
-      <div class="tools">
-        <button data-act="sound" class="tool sound" title="开启音效 (M)" aria-label="开启音效"></button>
-        <button data-act="full" class="tool fullscreen" title="全屏 (F)" aria-label="全屏"></button>
-        <a class="cv" href="./Time1996-Portfolio.pdf" download="Time1996-游戏作品简历.pdf"><span data-icon="file"></span>简历<span data-icon="download"></span></a>
-      </div>
-    </header>
-    <main id="showcase" aria-label="精选作品掌机">
-      <section class="stage">
-        <div id="device" class="device">
-          <div class="floor" aria-hidden="true"></div>
-          <div class="backup"></div>
-          <div id="model" aria-hidden="true"></div>
-          <div class="hardware-ui">
-            <div id="pad"></div>
-            <div id="screen" aria-roledescription="轮播图" role="region" aria-label="精选作品" tabindex="-1">
-              <div id="scene"></div>
-              <div class="glass"></div>
-              <div class="status">
-                <div class="number"><span data-icon="controller"></span><span id="pos">01</span><i>/</i><span id="total">07</span></div>
-                <div class="sys"><time></time><span data-icon="wifi"></span><span data-icon="battery"></span></div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Time Arcade ｜ 游戏与 AI 交互作品集</title>
+    <meta
+      name="description"
+      content="Time1996 的独立游戏与 AI 交互作品集。试玩花火夜班、时光湾与莓雪小屋，探索 3D 角色、多模态制作和 Steam 游戏开发。"
+    />
+    <meta name="theme-color" content="#100e25" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:title" content="Time Arcade ｜ 把游戏装进一台掌机" />
+    <meta property="og:description" content="直接体验游戏原型、3D 样片和交互设计。" />
+    <meta property="og:image" content="https://time1996.github.io/time-arcade/share.jpg" />
+    <meta property="og:url" content="https://time1996.github.io/time-arcade/" />
+    <link rel="icon" href="./mark.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="./art/sky.webp" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="./fonts/console.woff2" />
+    <script type="module" crossorigin src="./assets/index-BSSjtG0R.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BV2-neFM.css">
+  </head>
+  <body>
+    <div id="sky" aria-hidden="true">
+      <div class="vapor"></div>
+      <div id="lights"></div>
+    </div>
+    <div class="page">
+      <header class="nav">
+        <a href="#home" data-act="home" class="wordmark" aria-label="Time Arcade 首页">
+          <img src="./mark.svg" alt="" width="49" height="41" /><span>TIME <b>ARCADE</b></span>
+        </a>
+        <nav aria-label="主导航">
+          <button data-act="home" class="selected">精选作品</button>
+          <button data-act="library">作品库<span class="count"></span></button>
+          <button data-act="about">关于我</button>
+        </nav>
+        <div class="tools">
+          <button data-act="sound" class="tool sound" title="开启音效 (M)" aria-label="开启音效"></button>
+          <button data-act="full" class="tool fullscreen" title="全屏 (F)" aria-label="全屏"></button>
+          <a class="cv" href="./Time1996-Portfolio.pdf" download="Time1996-游戏作品简历.pdf"
+            ><span data-icon="file"></span>简历<span data-icon="download"></span
+          ></a>
+        </div>
+      </header>
+      <main id="showcase" aria-label="精选作品掌机">
+        <section class="stage">
+          <div id="device" class="device">
+            <div class="floor" aria-hidden="true"></div>
+            <div class="backup"></div>
+            <div id="model" aria-hidden="true"></div>
+            <div class="hardware-ui">
+              <div id="pad"></div>
+              <div
+                id="screen"
+                aria-roledescription="轮播图"
+                role="region"
+                aria-label="精选作品"
+                tabindex="-1"
+              >
+                <div id="scene"></div>
+                <div class="glass"></div>
+                <div class="status">
+                  <div class="number">
+                    <span data-icon="controller"></span><span id="pos">01</span><i>/</i
+                    ><span id="total">07</span>
+                  </div>
+                  <div class="sys">
+                    <time></time><span data-icon="wifi"></span><span data-icon="battery"></span>
+                  </div>
+                </div>
+                <div class="intro" id="intro" aria-live="polite" aria-atomic="true"></div>
+                <div class="screen-actions">
+                  <button id="primary" data-act="open" class="primary"></button>
+                  <button class="secondary" data-act="details">
+                    项目详情 <span data-icon="right"></span>
+                  </button>
+                </div>
+                <div class="dock" aria-label="作品快捷切换"></div>
               </div>
-              <div class="intro" id="intro" aria-live="polite" aria-atomic="true"></div>
-              <div class="screen-actions">
-                <button id="primary" data-act="open" class="primary"></button>
-                <button class="secondary" data-act="details">项目详情 <span data-icon="right"></span></button>
-              </div>
-              <div class="dock" aria-label="作品快捷切换"></div>
             </div>
           </div>
-        </div>
-      </section>
-      <section class="keybar" aria-label="操作指南">
-        <div class="hints">
-          <div class="arrows"><button class="keycap" data-act="prev" title="上一个作品" aria-label="上一个作品"><span data-icon="left"></span></button><button class="keycap" data-act="next" title="下一个作品" aria-label="下一个作品"><span data-icon="right"></span></button>切换作品</div>
-          <button data-act="open"><span class="cap a">A</span><span id="keyopen">开始试玩</span></button>
-          <button data-act="details"><span class="cap x">X</span>项目详情</button>
-          <button data-act="library"><span class="cap y">Y</span>作品库</button>
-          <button data-act="back" class="back-key"><span class="cap b">B</span>返回</button>
-        </div>
-        <button class="help" data-action="help" title="操作说明（?）" aria-label="操作说明"><span data-icon="help"></span></button>
-      </section>
-    </main>
-    <footer class="credits"><span><i></i> PLAYER 01 <em>/</em> Time1996</span><span>GAME <em>+</em> AI PORTFOLIO <em>·</em> 2026</span></footer>
-  </div>
-  <dialog id="panel" aria-labelledby="panel-title"></dialog>
-  <div id="toast" role="status" hidden></div>
-  <noscript>请启用 JavaScript 体验掌机，或下载上方的简历。</noscript>
-</body>
+        </section>
+        <section class="keybar" aria-label="操作指南">
+          <div class="hints">
+            <div class="arrows">
+              <button class="keycap" data-act="prev" title="上一个作品" aria-label="上一个作品">
+                <span data-icon="left"></span></button
+              ><button class="keycap" data-act="next" title="下一个作品" aria-label="下一个作品">
+                <span data-icon="right"></span></button
+              >切换作品
+            </div>
+            <button data-act="open"><span class="cap a">A</span><span id="keyopen">开始试玩</span></button>
+            <button data-act="details"><span class="cap x">X</span>项目详情</button>
+            <button data-act="library"><span class="cap y">Y</span>作品库</button>
+            <button data-act="back" class="back-key"><span class="cap b">B</span>返回</button>
+          </div>
+          <button class="help" data-action="help" title="操作说明（?）" aria-label="操作说明">
+            <span data-icon="help"></span>
+          </button>
+        </section>
+      </main>
+      <footer class="credits">
+        <span><i></i> PLAYER 01 <em>/</em> Time1996</span
+        ><span>GAME <em>+</em> AI PORTFOLIO <em>·</em> 2026</span>
+      </footer>
+    </div>
+    <dialog id="panel" aria-labelledby="panel-title"></dialog>
+    <div id="toast" role="status" hidden></div>
+    <noscript>请启用 JavaScript 体验掌机，或下载上方的简历。</noscript>
+  </body>
 </html>
-
