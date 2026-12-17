@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>余烬铁道</title><link rel="stylesheet" href="style.css"><link rel="icon" href="../../mark.svg" type="image/svg+xml"></head><body>
+<main id="ashline">
+  <header><div class="identity"><span class="railmark">╱╱</span><h1>余烬铁道</h1><small>ASHLINE RAILWAY</small></div><div class="stores"><span>零件 <b id="parts"></b></span><span>饮水 <b id="water"></b></span></div></header>
+  <section class="field" aria-label="三维列车场景"><canvas id="world" tabindex="0" aria-label="用 WASD 或方向键行走，E 互动，也可点击场景标记"></canvas><div class="station"><small id="km"></small><h2 id="station"></h2><div id="task"></div></div><div id="markers"></div><div class="scale">北线铁路　◇　N</div></section>
+  <footer><div id="message" aria-live="polite"></div><div class="tools"><button id="interact" class="btn btn-primary">互动 E</button><div id="blueprints" hidden><button class="btn" data-build="filter">净水器 · 3 零件</button><button class="btn" data-build="bench">拆解台 · 2 零件</button><button class="btn" id="cancel">取消</button></div><span class="guide">WASD / ↑↓←→ 移动　·　点击标记自动走近</span></div></footer>
+</main>
+<script src="vendor/three.min.js"></script><script src="game.js"></script></body></html>
+

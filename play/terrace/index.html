@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>做地 · 庄浪梯田</title><link rel="stylesheet" href="game.css">
+<body class="opening"><canvas tabindex="0" aria-label="第一人称田间施工"></canvas>
+<header><div class="identity"><h1>做地</h1><span>甘肃庄浪<br><b id="stage">第一条田</b></span></div><div class="wallet"><small>工分</small><b id="balance">0</b><button id="notes" aria-label="田间手记">手记</button></div></header>
+
+<footer><div class="task"><div class="readout"><small id="load">铁锨 · 空锨</small><div id="pay" aria-hidden="true"></div></div><strong id="goal">挖一锨黄土</strong><p id="hint"></p><div id="tip" role="status"></div><div class="actions"><button id="cue" hidden></button><button id="action" hidden></button><button id="push" hidden>推车</button></div></div><div class="ledger"><div><span>已垫实</span><b id="volume"></b></div><progress id="progress" value="0" max="1"></progress><small id="record"></small></div>
+<div class="strip"><small id="controls">点地挖放　·　拖动转头　·　WASD 走动</small><div class="pad"><button data-move="KeyW">前进</button><button data-move="KeyS">后退</button></div><button id="shopBtn" hidden>农具铺</button></div></footer>
+
+<dialog id="shop"><div class="shophead"><h2>农具铺</h2><button id="closeShop">回田里</button></div><p id="purse"></p><div id="offers"></div></dialog>
+<dialog id="journal"><h2>庄浪人怎样做地</h2><p>水洛公社文湾大队在 1965 年摸索过先安排道路、再依路排田的办法。县志也记下了顺等高线布田、就近调配挖填土方和保存熟土的多种做法。<a href="https://gsdfszw.org.cn/gsxz/pls_267/zlx/202101/P020210129644329366218.pdf#page=106" target="_blank" rel="noopener">《庄浪县志》第162—163页</a></p>
+<p>1965 年冬，梯田专业队率先使用胶轮架子车，运来的工具还包括砍土镢和刮土板。挖松、装运、摊平可以由不同的人配合。<a href="https://www.gsdfszw.org.cn/gsxz/pls_267/zlx/202101/P020210129644329366218.pdf#page=107" target="_blank" rel="noopener">《庄浪县志》第164—165页</a></p>
+<p>赵墩乡五堡村的大湾工程留下了一份 1990 年的设计记录。勘测人员先踏勘湾坡，再测基线、坡度和水平线，安排田、路、渠。<a href="https://www.cssn.cn/dkzgxp/zgxp_gjshkxzzzwb/2022nd2q_131899/202208/t20220830_5482630.shtml" target="_blank" rel="noopener">侯甬坚《兴修黄土区梯田的当代意义》</a></p>
+<p>小样从放好线、熟土已堆在田边时开始。空锨取土，满锨填地，最后回铺熟土。两条田的工量、搭手出车的节奏和收工后的雨，都是试玩设计。</p><button id="close">回田里</button></dialog>
+<script src="vendor/three.min.js"></script><script src="terrace.js"></script></html>
+
+

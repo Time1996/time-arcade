@@ -1,0 +1,344 @@
+.pl-stage {
+  container-type: inline-size;
+  padding: clamp(7px, 1.5vw, 14px);
+  position: relative;
+  color: #f5e6cf;
+  isolation: isolate;
+}
+.pl-table {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(190px, 0.78fr);
+  align-items: center;
+  gap: 0.75rem;
+  padding: 17px clamp(12px, 3%, 32px);
+  overflow: hidden;
+  border: 1px solid #806247;
+  border-radius: 10px;
+  background:
+    linear-gradient(100deg, #3a271c70, #2b1c1690),
+    url("assets/counter.webp") center 80% / cover,
+    #66442f;
+  box-shadow: inset 0 0 45px #37271e7a;
+}
+.pl-scene {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  isolation: isolate;
+}
+.pl-mat {
+  box-sizing: border-box;
+  position: absolute;
+  z-index: -1;
+  width: 94%;
+  height: 70%;
+  top: 19%;
+  border: 2px solid #403e3a;
+  outline: 1px solid #ac997b;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 4px, #d9c8a512 4px 5px),
+    repeating-linear-gradient(
+      90deg,
+      #484e4f 0 4px,
+      #535758 4px 6px,
+      #6a6a61 6px 7px,
+      #4f5351 7px 12px
+    );
+  box-shadow: 2px 6px 5px #20161170;
+  transform: rotate(-7deg);
+}
+.pl-mat::after {
+  content: "";
+  position: absolute;
+  inset: 5px 8px;
+  border: 2px dashed #b5b09a8c;
+}
+.pl-stage button {
+  font: inherit;
+}
+.pl-stage .pl-target {
+  position: relative;
+  display: block;
+  width: min(98%, 350px);
+  aspect-ratio: 192/160;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  border-radius: 47%;
+  user-select: none;
+  cursor: default;
+}
+.pl-target.pl-armed {
+  cursor: crosshair;
+}
+.pl-paint,
+.pl-dish {
+  display: block;
+  width: 100%;
+}
+.pl-dish {
+  position: relative;
+  aspect-ratio: 192/160;
+  line-height: 0;
+  background: url("assets/plating-bowls.png") left center / 400% 100% no-repeat;
+  image-rendering: pixelated;
+  filter: drop-shadow(1px 4px 1px #38271f60);
+}
+.pl-food {
+  display: block;
+  aspect-ratio: 1;
+  background: url("assets/plating-food.png") left center / 800% 100% no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+.pl-finished,
+.pl-cursor {
+  position: absolute;
+  width: 28%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.pl-finished {
+  filter: drop-shadow(0 1px 1px #724c2b70);
+}
+.pl-cursor {
+  aspect-ratio: 1;
+  border: 1px dashed #fff8d0;
+  border-radius: 50%;
+  opacity: 0.73;
+}
+.pl-cursor[hidden] {
+  display: none;
+}
+.pl-cursor .pl-food {
+  width: 100%;
+}
+.pl-ghost {
+  position: absolute;
+  z-index: 4;
+  width: clamp(60px, 15%, 94px);
+  transform: translate(-50%, -65%) rotate(-7deg);
+  filter: drop-shadow(0 9px 3px #29190d85);
+}
+.pl-dragging .pl-cursor .pl-food {
+  visibility: hidden;
+}
+.pl-prep {
+  min-width: 0;
+}
+.pl-list {
+  position: relative;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto 12px;
+  padding: 9px 13px 11px;
+  color: #523d30;
+  background: linear-gradient(115deg, #fff0cc, #e9d5aa);
+  box-shadow: 1px 4px 3px #291a126e;
+  transform: rotate(1.5deg);
+}
+.pl-list > span {
+  color: #87542f;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.pl-list ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 8px;
+  margin: 4px 0 0;
+  padding: 4px 0 0;
+  list-style: none;
+  border-top: 1px dashed #b69169;
+}
+.pl-list li {
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 650;
+}
+.pl-list li::before {
+  content: "□ ";
+  color: #9b7857;
+}
+.pl-list li.pl-checked {
+  color: #637a50;
+}
+.pl-list li.pl-checked::before {
+  content: "✓ ";
+  color: #526d45;
+}
+.pl-tray {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  padding: 7px;
+  border: 2px solid #593925;
+  border-top-color: #ba8d61;
+  border-radius: 8px;
+  background: repeating-linear-gradient(
+    2deg,
+    #78553b 0 5px,
+    #825c3e 6px,
+    #805839 9px
+  );
+  box-shadow:
+    inset 0 0 0 1px #b28659,
+    2px 5px 2px #251b165e;
+}
+.pl-stage .pl-portion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-flow: column;
+  position: relative;
+  min-height: 67px;
+  padding: 3px 2px 5px;
+  touch-action: none;
+  user-select: none;
+  border: 1px solid #392f2b;
+  border-radius: 5px;
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    #656d68 4%,
+    #4d5755 57%,
+    #35413f 78%,
+    #666960 83%,
+    #404944 96%
+  );
+  color: #f5e7ca;
+  box-shadow: 0 1px #bc9060;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: grab;
+}
+.pl-portion .pl-food {
+  width: clamp(42px, 8cqw, 66px);
+  filter: drop-shadow(1px 3px 1px #28302a90);
+}
+.pl-stage .pl-portion[aria-pressed="true"],
+.pl-stage .pl-portion:hover:enabled {
+  border-color: #f1ca88;
+  box-shadow: inset 0 0 0 1px #f1ca8877;
+}
+.pl-stage .pl-portion:disabled {
+  cursor: default;
+  color: #cabba3;
+}
+.pl-portion:disabled .pl-food {
+  opacity: 0.25;
+}
+.pl-portion:disabled::after {
+  content: "✓";
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  color: #d2dba7;
+}
+.pl-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+}
+.pl-tip {
+  margin: 0;
+  color: #d4c5ae;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.pl-tip[data-kind="retry"] {
+  color: #edc29e;
+}
+.pl-actions {
+  display: flex;
+  gap: 6px;
+  flex: none;
+}
+.pl-stage .pl-actions button {
+  border: 1px solid #88735b;
+  border-radius: 5px;
+  padding: 8px 11px;
+  color: #e5ccb1;
+  background: #3a3430;
+  font-size: 12px;
+  font-weight: 650;
+}
+.pl-stage .pl-actions .pl-confirm {
+  color: #30271d;
+  border-color: #f1d4a1;
+  background: #dfb879;
+}
+.pl-confirm span {
+  margin-left: 5px;
+}
+.pl-stage .pl-actions button:disabled {
+  cursor: default;
+  opacity: 0.46;
+}
+@container (max-width: 500px) {
+  .pl-table {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 10px 9px 8px;
+    gap: 4px;
+  }
+  .pl-scene {
+    width: min(69%, 225px);
+    margin: 0 auto;
+  }
+  .pl-target {
+    width: 100%;
+  }
+  .pl-prep {
+    display: flex;
+    gap: 4px;
+    flex-direction: column;
+  }
+  .pl-list {
+    margin: 0 auto 3px;
+    padding: 4px 6px;
+    transform: rotate(-1deg);
+  }
+  .pl-list > span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .pl-list ul {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .pl-list li {
+    font-size: 11px;
+  }
+  .pl-tray {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 4px;
+    gap: 3px;
+  }
+  .pl-stage .pl-portion {
+    min-height: 54px;
+    padding: 0 0 3px;
+  }
+  .pl-portion .pl-food {
+    width: 40px;
+  }
+  .pl-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 7px;
+  }
+  .pl-actions {
+    align-self: flex-end;
+  }
+}
+.pl-actions {
+  margin-left: auto;
+}

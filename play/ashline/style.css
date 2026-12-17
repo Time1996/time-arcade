@@ -1,0 +1,16 @@
+*{box-sizing:border-box}body{margin:0;background:#171f20;color:#ece9d9;font:15px/1.45 "Microsoft YaHei",system-ui,sans-serif}
+#ashline{max-width:1360px;margin:auto;font:15px/1.45 "Microsoft YaHei",system-ui,sans-serif;color:#ece9d9;background:#1c2729}
+#ashline header,#ashline footer{padding:14px clamp(12px,3vw,38px);background:#1c2729}
+#ashline header,.identity,.stores,.tools{display:flex;align-items:center;gap:16px}#ashline header{justify-content:space-between}
+.identity h1{font-size:23px;letter-spacing:.14em;margin:0}.identity small,.station small,.scale{font:600 10px/1.5 Consolas,monospace;letter-spacing:.18em}
+.identity small{color:#aebeb6}.railmark{font-size:25px;font-weight:900;color:#ffc065;letter-spacing:-.27em;margin-right:5px}.stores{font-size:13px;color:#c6d1c5}.stores b{color:#ffcd83;font:700 19px Consolas,monospace}
+.field{height:clamp(390px,57vw,675px);position:relative;overflow:hidden;background:#cebd9b}
+#world,#markers{width:100%;height:100%;display:block;position:absolute;inset:0}#markers{pointer-events:none}
+.station{position:absolute;top:18px;left:clamp(12px,3vw,38px);color:#233237;pointer-events:none;background:rgba(244,232,202,.89);border-left:4px solid #aa532f;padding:8px 14px 10px}
+.station h2{font-size:clamp(20px,2.5vw,34px);margin:0;letter-spacing:.12em}.station small{color:#6b5039}#task{font-size:13px}
+.scale{position:absolute;bottom:10px;right:14px;color:#323d3b}
+#markers button{position:absolute;left:0;top:0;pointer-events:auto;transform:translate(-50%,-100%);white-space:nowrap;color:#f5efda;background:#253235eb;border:1px solid #85918a;padding:4px 8px;font:600 12px/1.35 system-ui;border-radius:3px;cursor:pointer}
+#markers button:after{content:"";position:absolute;top:100%;left:50%;height:9px;border-left:1px solid #253235}
+#markers button.current{background:#f2bf73;color:#322c26;border-color:#f2bf73}
+#message{min-height:23px;color:#f2dbc0}.tools{margin-top:8px;flex-wrap:wrap;gap:8px}.guide{font-size:12px;color:#c0c8be}.tools button{font:inherit;background:#34494a;color:#ffefcf;border:1px solid #718580;border-radius:3px;padding:5px 12px;cursor:pointer}
+@media(max-width:620px){.identity small,.scale{display:none}.stores,.identity{gap:8px}.field{height:430px}#ashline header{padding-block:9px}.station{top:8px}#markers button{font-size:11px}.guide{font-size:11px}}

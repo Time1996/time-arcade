@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#20242b" />
+    <title>雪中拉面店 V2 · 店内经营</title>
+    <link rel="icon" href="../v1/assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="bench.css" />
+    <script defer src="vendor/three.min.js"></script>
+    <script defer src="sim.js"></script>
+    <script defer src="world.js"></script>
+    <script defer src="actors.js"></script>
+    <script defer src="audio.js"></script>
+    <script defer src="scene.js"></script>
+    <script defer src="bench-view.js"></script>
+    <script defer src="broth-bench.js"></script>
+    <script defer src="plating-bench.js"></script>
+    <script defer src="shop.js"></script>
+  </head>
+  <body>
+    <header class="mast">
+      <div class="mast-inner">
+        <div class="brand">
+          <img src="../v1/assets/mark.svg" alt="" />
+          <div>
+            <h1>雪中拉面店</h1>
+            <small>YUKI RAMEN</small>
+          </div>
+          <span class="version">V2</span>
+        </div>
+        <span class="head-divider"></span
+        ><strong class="current-page"><i data-icon="shop"></i>店内经营</strong>
+        <nav>
+          <a href="../v1/index.html"
+            >经典版 V1 <span aria-hidden="true">↗</span></a
+          ><button
+            id="sound"
+            title="开启厨房音效"
+            aria-label="开启厨房音效"
+            aria-pressed="false"
+          >
+            <i data-icon="volume"></i></button
+          ><button id="guide" title="操作指南" aria-label="操作指南">
+            <i data-icon="help"></i></button
+          ><button id="pause" title="暂停营业" aria-label="暂停营业">
+            <i data-icon="pause"></i>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="game" aria-label="三维拉面店">
+        <div
+          class="playfield"
+          id="playfield"
+          tabindex="0"
+          aria-label="店内场景，使用方向键或 WASD 移动，E 操作"
+        >
+          <canvas id="view" aria-label="雪夜里的三维拉面厨房"></canvas>
+          <div id="markers"></div>
+          <div id="bench-labels" class="bench-overlay"></div>
+          <div class="bench-overlay bench-heading">
+            <div class="bench-plaque">
+              <span class="bench-work-icon" aria-hidden="true">麺</span>
+              <div>
+                <h2 class="bench-name"></h2>
+                <p class="bench-dish"></p>
+              </div>
+            </div>
+            <button id="leave-bench" type="button">返回店内 ↗</button>
+          </div>
+          <div class="bench-overlay" id="bench-readout"></div>
+          <div class="hud">
+            <div class="hud-chip">
+              <i data-icon="snow"></i><span>冬 · 第 <b id="day">01</b> 天</span>
+            </div>
+            <div class="hud-chip time">
+              <i data-icon="clock"></i><b id="time">17:30</b>
+            </div>
+          </div>
+          <div class="camera-controls">
+            <button id="zoom-in" aria-label="拉近视角" title="拉近视角">
+              ＋</button
+            ><button id="zoom-out" aria-label="拉远视角" title="拉远视角">
+              −</button
+            ><button id="home-view" aria-label="还原视角" title="还原视角">
+              <i data-icon="frame"></i>
+            </button>
+          </div>
+          <div class="steam-alert" id="steam-alert" hidden></div>
+          <div id="notice" role="status"></div>
+          <div class="scene-status">
+            <em></em>营业中 <span>北海道 · 小樽</span>
+          </div>
+          <div class="boot" id="boot">
+            <span class="loader"></span>正在点亮厨房…
+          </div>
+        </div>
+        <div class="station-console" aria-label="附近设备">
+          <div class="console-top">
+            <div class="station-tile">
+              <img
+                id="station-art"
+                src="../v1/assets/station-order.png"
+                alt=""
+              />
+            </div>
+            <div class="console-title">
+              <h2 id="station-title">店内走动</h2>
+              <p id="station-desc">点击柜台前的客人，走近接单。</p>
+            </div>
+            <span class="proximity" id="proximity">自由走动</span>
+          </div>
+          <div id="actions" class="actions" aria-label="工位操作"></div>
+        </div>
+        <div id="bench-panel" hidden>
+          <div class="bench-directions">
+            <p class="bench-instruction"></p>
+            <p class="bench-feedback" role="status"></p>
+          </div>
+          <div class="bench-controls" aria-label="台面操作"></div>
+          <div class="bench-finished" hidden></div>
+        </div>
+      </section>
+      <aside class="rail">
+        <section id="practice-options" hidden>
+          <div class="panel-heading"><h2>工位练习</h2></div>
+          <div class="practice-links">
+            <a href="?practice=broth">调汤</a
+            ><a href="?practice=topping">摆料</a
+            ><a href="./index.html">进入营业 →</a>
+          </div>
+        </section>
+        <section class="order-panel">
+          <div class="panel-heading">
+            <h2><i data-icon="ticket"></i>柜台食券</h2>
+            <span id="seat-count">1 / 2</span>
+          </div>
+          <div id="orders"></div>
+        </section>
+        <section class="stove-panel">
+          <div class="panel-heading">
+            <h2><i data-icon="flame"></i>炉灶</h2>
+            <span id="pot-tag">空闲</span>
+          </div>
+          <div class="pot-content">
+            <span id="pot-note">面篓空着，正等下一单。</span>
+            <div class="pot-track"><i></i></div>
+            <button id="visit-pot" class="text-button">
+              走到面炉 <span>→</span>
+            </button>
+          </div>
+        </section>
+        <section class="sales">
+          <div><span>店内资金</span><b id="wallet">¥ 2,000</b></div>
+          <div><span>累计出餐</span><b id="served">0 碗</b></div>
+        </section>
+      </aside>
+    </main>
+    <footer>
+      <div class="controls">
+        <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动
+        <kbd>E</kbd> 操作<span class="foot-line"></span
+        >点击地面走动，点击工位靠近
+      </div>
+      <span id="save-label"><em></em>进度自动保存</span>
+    </footer>
+    <dialog id="modal">
+      <div class="modal-head">
+        <h2 id="modal-title"></h2>
+        <button id="close" aria-label="关闭">×</button>
+      </div>
+      <div id="modal-body"></div>
+    </dialog>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        if (!window.YukiV2Ready) {
+          document.getElementById("boot").textContent =
+            "店内场景加载失败。请刷新页面，或从右上角进入经典版。";
+        }
+      });
+    </script>
+  </body>
+</html>

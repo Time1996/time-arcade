@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#263d36"><title>小狗守夜屋 · Puppy Night Nursery</title><link rel="stylesheet" href="style.css"><script defer src="game.js"></script><script defer src="bedside.js"></script><link rel="icon" href="../../mark.svg" type="image/svg+xml"></head><body><main>
+<header><div class="brand"><span class="badge" aria-hidden="true">☾</span><div><small>PUPPY NIGHT NURSERY</small><h1>小狗守夜屋</h1></div></div><button id="guide">守夜手册</button></header>
+<div class="layout"><section class="left"><section class="frame"><div class="bar"><h2>✧　产房</h2><strong id="clock"></strong></div><div id="nest" aria-label="产房里的幼犬"><div id="rail" hidden></div></div><div class="railrow"><div><strong>产房护栏</strong><span id="railInfo"></span></div><button id="build">安装防压木条</button></div></section>
+<section class="frame journal"><div class="bar"><h2>✎　守夜日记</h2><span id="saved"></span></div><ol id="notes" aria-live="polite"></ol></section></section>
+<aside class="frame bedside"><div class="bar"><h2>♡　床边巡视</h2><span id="alive"></span></div><div class="inside"><div id="tabs" aria-label="选择小狗"></div><div id="detail" aria-live="polite"></div><h3>照料行动 <small id="energy"></small></h3><div id="actions"></div><p class="hint" id="hint"></p><button id="advance" class="primary"></button></div></aside></div>
+<dialog id="book"><h2>守夜手册</h2><p>守过三个夜晚，每晚巡视三次。点小狗或名字看线索，每次巡视有两次行动，可以分给不同的小狗。</p><p>木条能防住之后的贴边险情。幼犬持续得不到合适的照料，会从不适转为危急。危急时请联系兽医；再错过一轮，它可能离世。</p><p>点「下一次巡视」才会推进时间。离开后回来，可以接着照料。</p><small>这是简化的养护游戏。现实中新生犬持续哭叫、体弱或不能吃奶，请尽快联系兽医。<a href="https://vcahospitals.com/know-your-pet/breeding-for-dog-owners-caring-for-newborn-puppies" target="_blank" rel="noopener">护理资料 · VCA 动物医院</a></small><button id="close">回到产房</button></dialog>
+<dialog id="ending"><div class="endmoon">☾</div><h2 id="endTitle"></h2><p id="endCopy"></p><div id="endList"></div><button id="again" class="primary">再守一窝</button><button id="back">看守夜日记</button></dialog>
+</main></body></html>
+
+

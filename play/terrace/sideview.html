@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>做地 · 庄浪梯田</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#202725;color:#eee6d1;font:16px/1.5 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1440px;margin:auto;padding:clamp(12px,3vw,44px)}header,footer,.status{display:flex;align-items:center;justify-content:space-between;gap:18px}header{margin-bottom:20px}h1{font:700 clamp(32px,4vw,56px)/1.1 "SimSun",serif;margin:0;letter-spacing:.15em}.place{color:#d4bb8f;font-size:13px;letter-spacing:.16em;margin-left:16px}.status{font-size:14px}.dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:#edb864;margin-right:8px}button{border:1px solid #677069;background:transparent;color:inherit;border-radius:4px;padding:9px 14px;cursor:pointer;font:inherit}button:hover,button:focus-visible{background:#404a44}.stage{position:relative;border:1px solid #777362;overflow:hidden;background:#c79c78}canvas{width:100%;display:block;touch-action:none;cursor:crosshair}.guide{padding:16px 0 0}h2{font:600 clamp(19px,2.3vw,30px)/1.4 "SimSun",serif;margin:0 0 4px}p{color:#d5cfba;margin:0}#action{background:#e9bb75;color:#262721;border:0;font-weight:650;white-space:nowrap}#action[hidden]{display:none}.meter{display:flex;gap:6px;margin-top:12px}.meter i{height:3px;width:36px;background:#545d52}.meter i.on{background:#e4b36a}
+@media(max-width:650px){main{padding:12px 8px}.place{margin-left:6px;letter-spacing:0}header{gap:6px;margin-bottom:12px}.status{font-size:12px;gap:6px}.status button{padding:5px}.guide{padding:12px 4px}footer{align-items:flex-start;flex-wrap:wrap;gap:10px}.stage canvas{min-height:245px}}
+@media(min-width:651px){main{max-width:min(1440px,calc((100svh - 160px)*1.85));padding:16px 0}header{margin-bottom:12px}h1{font-size:40px}.guide{padding-top:10px}}
+</style>
+<main>
+<header><div><h1 style="display:inline">做地</h1><span class="place">甘肃 · 庄浪</span></div><div class="status"><span id="phase"></span><button id="audio" aria-pressed="true">声音 开</button></div></header>
+<div class="stage"><canvas width="1000" height="530" aria-label="互动山坡，在标记的高土上向下拖动挖土，再点缺口填土"></canvas></div>
+<footer class="guide"><div aria-live="polite"><h2 id="title"></h2><p id="hint"></p><div class="meter" id="meter"></div></div><button hidden id="action"></button></footer>
+</main>
+<script>
+'use strict';
+const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d');
+const $=id=>document.getElementById(id);
+const W=1000,H=530,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+let seed=1049;
+function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+function path(g,points,color){g.fillStyle=color;g.beginPath();for(const [i,p] of points.entries())i?g.lineTo(...p):g.moveTo(...p);g.closePath();g.fill()}
+function line(g,points,color,width=1){g.beginPath();points.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.lineWidth=width;g.strokeStyle=color;g.stroke()}
+function circle(g,x,y,r,c){g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=c;g.fill()}
+const bg=document.createElement('canvas');bg.width=W;bg.height=H;
+function landscape(){
+ const g=bg.getContext('2d'),sky=g.createLinearGradient(0,0,0,265);
+ sky.addColorStop(0,'#8392a2');sky.addColorStop(.48,'#f3bd91');sky.addColorStop(1,'#ffe3ae');g.fillStyle=sky;g.fillRect(0,0,W,H);
+ const glow=g.createRadialGradient(770,86,10,770,86,125);glow.addColorStop(0,'#ffefbb');glow.addColorStop(1,'#fddca100');g.fillStyle=glow;g.fillRect(640,0,270,220);circle(g,770,86,26,'#fff0bf');
+ for(let i=0;i<45;i++){let x=random()*W,y=random()*91;g.fillStyle='rgba(255,223,186,.47)';g.fillRect(x,y,15+random()*100,1+random()*2)}
+ for(let k=0;k<5;k++){
+  const ridge=x=>120+k*25+(13+k*3)*Math.sin(x/(77+k*11)+k*1.9)+11*Math.sin(x/46+k*2)+4*Math.cos(x/19+k);
+  const points=[];for(let x=-4;x<=1004;x+=4)points.push([x,ridge(x)]);
+  path(g,[...points,[1004,H],[-4,H]],['#c3ac9b','#b99c84','#bc9675','#aa805f','#946948'][k]);
+  if(k<1)continue;
+  g.save();g.clip();
+  for(let n=0;n<21;n++){
+   let pts=[];for(let x=-4;x<=1004;x+=4)pts.push([x,ridge(x)*(1-n*.028)+n*(9+k*.6)+n*.09*Math.sin(x/49)]);
+   line(g,pts,'rgba(252,205,138,'+(.24+k*.04)+')',1+n*.17);
+   line(g,pts.map(([x,y])=>[x,y+2+n*.08]),'rgba(84,57,50,.24)',1+n*.09);
+  }
+  for(let b=0;b<8;b++){
+   let x=b*153-60+random()*55,y=ridge(x),bend=18+random()*68;
+   const edge=[];for(let j=0;j<18;j++)edge.push([x+Math.sin(j*.22)*bend+j*2,y+j*7]);
+   path(g,[...edge,...edge.slice().reverse().map(([u,v],j)=>[u+3+j*.67,v])],'rgba(82,60,52,.19)');
+   for(let j=2;j<edge.length;j+=2){const [u,v]=edge[j];circle(g,u-3,v,1+random()*1.8,'#6a6450')}
+  }
+  for(let i=0;i<500;i++){let x=random()*W,y=ridge(x)+random()*125;g.fillStyle='rgba(70,49,39,.16)';g.fillRect(x,y,1+random()*2,1)}
+  g.restore();
+  if(k===4){
+   for(let i=0;i<6;i++){const x=502+i*12+(i%2)*2,y=ridge(x)+7;
+    g.fillStyle='#d3b18a';g.fillRect(x,y-5,11,6);path(g,[[x-2,y-5],[x+1,y-8],[x+9,y-8],[x+13,y-5]],'#5f5147');g.fillStyle='#79634f';g.fillRect(x+6,y-3,2,4)}
+   for(const x of [479,482,488,581,586,597,603]){let y=ridge(x)+4;line(g,[[x,y],[x,y-11]],'#635440',1.2);for(let j=0;j<4;j++)circle(g,x+Math.sin(j)*1.5,y-5-j*1.7,2.7-j*.3,'#706f53')}
+  }
+ }
+}
+landscape();
+const sourceX=165, gaps=[410,620,831], needs=[[2,2,3],[3,3,3]];
+let fields,level,mode,held,stock,loose,stake,cart,loads,drag,particles,clock,rain,wet,workerX,aimX,shake,msg,msgUntil,trip;
+let sound=true,audioCtx;
+function tone(f,d=.07){if(!sound)return;try{audioCtx??=new AudioContext();if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});const o=audioCtx.createOscillator(),v=audioCtx.createGain();o.type='triangle';o.frequency.setValueAtTime(f,audioCtx.currentTime);o.frequency.exponentialRampToValueAtTime(f*.48,audioCtx.currentTime+d);v.gain.setValueAtTime(.08,audioCtx.currentTime);v.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+d);o.connect(v);v.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+d)}catch{}}
+function reset(){fields=[[0,0,0],[0,0,0]];level=0;mode='work';held=0;stock=[7,9];loose=0;stake=-1;cart=null;loads=0;drag=null;particles=[];clock=rain=wet=shake=0;workerX=aimX=sourceX-32;msg='';msgUntil=0;trip=null;update()}
+const left=(l,i)=>needs[l][i]-fields[l][i];
+function done(l){return gaps.filter((_,i)=>left(l,i)===0).length}
+function update(){
+ const completed=done(level),repair=mode==='repair';
+ $('phase').innerHTML='<i class="dot"></i>'+(['第一条田','第二条田'][level])+' · '+completed+'/3 段';
+ let title,hint,action='';
+ if(mode==='end'){title='收工了，两条田都留住了雨。';hint='山腰上的两道田埂，是你一锄一车填起来的。';action='再做一次'}
+ else if(mode==='rain'){title='听雨，看田埂。';hint='看雨水落在哪里，又从哪里流出去。'}
+ else if(repair){title='顺着水痕补埂';hint='在高土处拖一锄土，再点还在流水的缺口。'}
+ else if(level===0&&completed===3){title='第一条田接通了';hint='搭手能沿这条田推车。上面那条田，由你来定卸土的位置。';action='叫搭手上坡 →'}
+ else if(level===1){title=cart?'车在路上，还能接着挖':stake<0?'先给搭手指个地方':'你松土，搭手推车';hint='点缺口立桩，在高土上往下拖。车装够三锄就出发，途中挖的土留给下一车。';if(completed>=2&&!cart){action='收工，等雨来'}}
+ else {title=trip?'把这一锄送到缺口':held?'把土填进田埂缺口':'从高处挖一锄土';hint=trip?'土落稳后，再选下一处高土。':held?'点任意一处虚线下的凹口，人物会把土送过去。':'在左侧高土上按住，向下拖，再松开。长拖一锄，短拖半锄。'}
+ if(msg&&clock<msgUntil&&mode!=='rain'&&mode!=='end')hint=msg;
+ $('title').textContent=title;$('hint').textContent=hint;$('action').hidden=!action;$('action').textContent=action;
+ $('meter').innerHTML=gaps.map((_,i)=>'<i class="'+(left(level,i)===0?'on':'')+'"></i>').join('');
+}
+function say(s){msg=s;msgUntil=clock+2.2;update()}
+function base(l,x){return (l?340:438)+10*Math.sin(x/116+l*.5)-.023*x}
+function weight(x,c,w){return Math.max(0,1-Math.abs(x-c)/w)}
+function ground(l,x){let y=base(l,x)-35*(stock[l]/(l?9:7))*weight(x,sourceX,72);gaps.forEach((c,i)=>y+=32*left(l,i)/needs[l][i]*weight(x,c,56));return y}
+function burst(x,y,n){for(let i=0;i<n;i++)particles.push({x,y,vx:(Math.random()-.5)*85,vy:-20-Math.random()*68,life:.4+Math.random()*.3})}
+function trySend(){
+ if(level!==1||mode!=='work'||cart||stake<0||left(1,stake)<=0)return;
+ let size=Math.min(3,left(1,stake));if(loose<size)return;
+ loose-=size;cart={i:stake,size,t:0,delivered:false};tone(190);update();
+}
+function fill(i,n){fields[level][i]+=n;burst(gaps[i],ground(level,gaps[i]),12);tone(left(level,i)===0?390:155);if(mode==='repair'&&done(1)===3)mode='end';update()}
+function advance(dt){
+ clock+=dt;shake=Math.max(0,shake-dt*4);workerX+=clamp(aimX-workerX,-dt*430,dt*430);
+ if(trip&&Math.abs(workerX-aimX)<1){let t=trip;trip=null;held-=t.n;fill(t.i,t.n)}
+ if(cart){cart.t+=dt;if(cart.t>=1.8&&!cart.delivered){cart.delivered=true;loads++;fill(cart.i,cart.size)}
+ if(cart.t>=3.6){cart=null;trySend();update()}}
+ if(mode==='rain'){rain+=dt;wet=Math.min(1,rain/4);if(rain>=8){mode=done(1)===3?'end':'repair';held=loose;loose=0;update()}}
+ if(msg&&clock>=msgUntil){msg='';update()}
+ particles=particles.filter(p=>p.life>0);for(const p of particles){p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=190*dt}
+}
+function field(l){
+ const outline=[];for(let x=0;x<=W;x+=2)outline.push([x,ground(l,x)]);
+ const back=outline.map(([x,y])=>[x,y-16-3*Math.sin(x/73)]);
+ path(ctx,[...back,[W,H],[0,H]],l?'#9e724c':'#7c5438');
+ const grad=ctx.createLinearGradient(0,base(l,500),0,H);grad.addColorStop(0,l?'#ae8053':'#a67b4c');grad.addColorStop(1,'#644936');
+ path(ctx,[...outline,[W,H],[0,H]],grad);path(ctx,[...back,...outline.slice().reverse()],l?'#d5a66b':'#e1b375');
+ line(ctx,outline,'#f4ca85',2);
+ for(let i=0;i<520;i++){let x=(i*173.23)%W,y=ground(l,x)+3+(i*71.43)%121;ctx.fillStyle=i%4?'#61483455':'#f6cd8544';ctx.fillRect(x,y,1+i%3,1)}
+ if(wet){ctx.globalAlpha=wet*.34;path(ctx,[...back,...outline.slice().reverse()],'#525b54');ctx.globalAlpha=1}
+}
+function person(x,y,scale,working,color){
+ ctx.save();ctx.translate(Math.round(x),Math.round(y));ctx.scale(scale,scale);
+ const bob=working?Math.sin(clock*13)*2:0;
+ line(ctx,[[-3,-18],[-5,-8],[-7,0]],'#34363a',4);line(ctx,[[0,-18],[3,-8],[5,0]],'#383537',4);
+ path(ctx,[[-5,-31+bob],[2,-32+bob],[4,-15],[-7,-15]],color);
+ ctx.fillStyle='#bd895e';ctx.fillRect(-3,-39+bob,8,9);ctx.fillStyle='#3e3631';ctx.fillRect(-4,-41+bob,10,4);ctx.fillRect(-3,-39+bob,3,5);
+ line(ctx,[[0,-28+bob],[6,-23+bob],[13,-24+bob]],color,4);
+ ctx.restore();
+}
+function tag(x,y,text,active=false){
+ ctx.font='600 14px system-ui';const w=ctx.measureText(text).width+20;
+ ctx.fillStyle=active?'#f4ce85':'#30372ef2';ctx.fillRect(x-w/2,y-18,w,25);ctx.fillStyle=active?'#3e3426':'#f4dfba';ctx.textAlign='center';ctx.fillText(text,x,y);
+}
+function draw(){
+ ctx.drawImage(bg,0,0);field(1);field(0);
+ if(wet){ctx.fillStyle='rgba(72,90,104,'+(wet*.16)+')';ctx.fillRect(0,0,W,H)}
+ if(mode!=='end'&&mode!=='rain'){
+  const l=level;for(const [i,x] of gaps.entries()){
+   const y=base(l,x)-4;
+   if(left(l,i)){ctx.setLineDash([5,5]);line(ctx,[[x-45,y],[x+45,y]],'#fff0c7',2);ctx.setLineDash([])}
+   if(stake===i&&l===1){line(ctx,[[x+14,y+8],[x+14,y-42]],'#584332',3);path(ctx,[[x+15,y-42],[x+40,y-39],[x+15,y-29]],'#b65539')}
+   tag(x,y-39,left(l,i)?(level===1&&mode==='work'?(stake===i?'卸土桩':'立桩'):'填土')+' · '+left(l,i):'已接平',left(l,i)>0&&(held>0||level===1));
+  }
+  const sy=ground(l,sourceX);if(stock[l]>0)tag(sourceX,sy-49,drag?'挖土 '+Math.round(drag.power*100)+'%':'高土 ↓',!held);
+ }
+ let py=ground(level,workerX);person(workerX,py-8,1.1,!!drag||!!trip,'#405b71');
+ const tilt=drag?drag.power*10:shake*8;line(ctx,[[workerX+9,py-35],[workerX+34,py-17+tilt]],'#674434',3);line(ctx,[[workerX+33,py-19+tilt],[workerX+29,py-9+tilt]],'#454c49',4);
+ if(held>0)circle(ctx,workerX+31,py-17,5,'#aa7847');
+ if(level===1){
+  let t=cart?Math.min(cart.t,3.6-cart.t)/1.8:0;
+  let x=sourceX+50+(cart?gaps[cart.i]-sourceX-50:0)*t;
+  let y=base(0,x)-10+(base(1,x)-base(0,x))*clamp((t-.68)/.32,0,1);
+  person(x-26,y,.85,!!cart,'#894d3e');line(ctx,[[x-17,y-20],[x+5,y-10]],'#624532',3);
+  path(ctx,[[x-9,y-19],[x+19,y-19],[x+13,y-6],[x-3,y-6]],'#81583b');
+  if(cart&&!cart.delivered||!cart&&loose>0)path(ctx,[[x-9,y-19],[x+4,y-26],[x+17,y-19]],'#c29458');
+  circle(ctx,x+9,y-3,6,'#3c3832');circle(ctx,x+9,y-3,3,'#cda472');
+  if(mode==='work')tag(sourceX+52,base(0,sourceX)-47,cart?'运土中':'待运 '+loose+' 锄');
+ }
+ for(const p of particles){ctx.fillStyle='#795535';ctx.fillRect(p.x,p.y,3,3)}
+ if(mode==='rain'||mode==='repair'){for(let i=0;i<(mode==='rain'?190:0);i++){let x=(i*141-clock*65)%W,y=(i*83+clock*300)%H;line(ctx,[[x<0?x+W:x,y],[(x<0?x+W:x)-3,y+8]],'#d7dfdf99',1)}
+ for(const [i,x] of gaps.entries())if(left(1,i)>0){let y=ground(1,x);line(ctx,[[x-8,y-8],[x,y],[x-2,y+12],[x+6,y+27],[x+3,y+49]],'#afc6bf',2.5)}}
+}
+function position(e){const r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
+canvas.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0||drag||trip||!['work','repair'].includes(mode))return;
+ const {x,y}=position(e);const i=gaps.findIndex(c=>Math.abs(x-c)<66&&Math.abs(y-base(level,c)+8)<66);
+ if(i!==-1){
+  if(!left(level,i))return say('这段已经接平，看看旁边的低处。');
+  if(level===1&&mode==='work'){stake=i;trySend();update();return}
+  if(!held)return say('先到左边高土处向下拖一锄。');
+  aimX=gaps[i]-18;trip={i,n:Math.min(held,left(level,i))};update();return;
+ }
+ if(Math.abs(x-sourceX)>83||Math.abs(y-ground(level,sourceX)+12)>76)return;
+ if(held)return say('锄上还有土，先点缺口放下。');
+ if(stock[level]<=0)return say('松土已经挖好，给搭手选一处缺口。');
+ canvas.setPointerCapture(e.pointerId);drag={y,power:0};workerX=aimX=sourceX-32;tone(108);
+};
+canvas.onpointermove=e=>{if(e.isPrimary&&drag)drag.power=clamp((position(e).y-drag.y)/44,0,1)};
+canvas.onpointerup=e=>{
+ if(!e.isPrimary||!drag)return;const power=clamp((position(e).y-drag.y)/44,0,1);drag=null;
+ if(power<.15)return say('按住高土，往下拖一小段，再松开。');
+ const n=Math.min(stock[level],power<.65?.5:1);stock[level]-=n;shake=1;burst(sourceX,ground(level,sourceX),9);tone(130);
+ if(level===1&&mode==='work'){loose+=n;trySend()}else held+=n;
+ msg='';update();
+};
+canvas.onpointercancel=()=>{drag=null};
+$('action').onclick=()=>{
+ if(mode==='end')return reset();
+ if(level===0&&done(0)===3){level=1;workerX=aimX=sourceX-32;msg='';tone(430)}
+ else if(level===1&&done(1)>=2&&!cart){mode='rain';rain=0;drag=null;tone(100)}
+ update();
+};
+$('audio').onclick=()=>{sound=!sound;$('audio').textContent='声音 '+(sound?'开':'关');$('audio').setAttribute('aria-pressed',sound);tone(250)};
+reset();let last=performance.now();function frame(now){advance(Math.min(.05,(now-last)/1000));draw();last=now;requestAnimationFrame(frame)}requestAnimationFrame(frame);
+</script>
+</html>
+
